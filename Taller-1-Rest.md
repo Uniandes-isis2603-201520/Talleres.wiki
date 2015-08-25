@@ -20,10 +20,16 @@ El proyecto que hace parte de este taller consiste de una clase Book que tiene c
 
 3. De acuerdo con los servicios que ofrece la aplicación y que están descritos en el [API Taller 1 Rest](API Taller 1 Rest) ejecute los distintos servicios desde postman. Primero un Get que debe devolver nada, luego varios post con objetos libros y luego de nuevo get para ver la lista de libro que creó. Ejecute también un put para modificar unos de los libros y luego get para ver los cambios reflejados.
 
-4. Agregue la clase Author que representa los autores de los libros. Defina los servicios rest para:
+4. Agregue la clase Author que representa los autores de los libros. 
 
-a.  Agregar un autor a un libro dado. Suponga que la información de un autor es id, name, telephone.
+   4.a Defina los servicios rest para:
 
-b.  Borra un autor de un libro dado.
+       .  Agregar un autor a un libro dado. Suponga que la información de un autor es id, name, telephone. 
 
-c. Dado un libro listar sus autores.
+       .  Borra un autor de un libro dado.
+
+       . Dado un libro listar sus autores.
+
+  4.b Implemente los servicios en jax-rs
+
+  4.c Pruebelos utilizando postman
