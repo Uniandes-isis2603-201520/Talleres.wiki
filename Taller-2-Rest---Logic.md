@@ -1,0 +1,1 @@
+El objetivo de este taller es ilustrar como la capa de servicios Restful (implementados con Jax-Rs) se comunican con la capa de lógica (implementada con EJBs) utilizando inyección de dependencias. 
