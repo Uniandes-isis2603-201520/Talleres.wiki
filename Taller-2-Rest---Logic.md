@@ -30,5 +30,19 @@ Un EJB de sesión es una clase Java anotada adecuadamente para indicar que tipo 
         public void deleteBook(Long id);
     }
 
+Como puede observar, los métodos (los servicios de negocio del módulo Book) reciben como parámetro y retorna como resultado objetos de la clase BookDTO (DTO significa `Data Transfer Object`). Esta estructura de datos corresponde a los atributos privados de la clase Book y sus correspondientes setters y getters.
 
+### DTO del ejemplo: BookDTO 
+
+    public class BookDTO {
+    
+        /** Atributos de la clase */
+        private Long id;
+        private String name;
+        private String description;
+        private String image;
+        private String isbn;
+       private int price;
+       ...
+    }
 ## Inyección de Dependencias
