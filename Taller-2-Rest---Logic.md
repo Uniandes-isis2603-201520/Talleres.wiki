@@ -9,4 +9,12 @@ A continuación algunos conceptos básicos de los EJBs necesarios para el entend
 
 ## Enterprise Java Beans
 
+Los Enterprise Java Beans proporcionan un modelo de componentes distribuido del lado del servidor. Son unidades modulares reutilizables entre aplicaciones que se ejecutan dentro de un servidor de aplicaciones (por ejemplo, jboss, glassfish, etc.). Permiten que el desarrollador separe el desarrollo de la lógica de negocio de temas como el manejo del ciclo de vida de los beans, la concurrencia, las transacciones, la persistencia, la seguridad, etc. 
+
+Existen tres tipos de EJBs: Session (pueden ser Stateless o Stateful), Entity, Message-driven. Los beans de sesión representan un elemento que atiende los llamados a los servicios de negocio. Dependiendo del diseño de la aplicación puede haber muchos EJBs de sesión, normalmente uno por cada módulo funcional que se ocupa de la lógica de negocio del módulo. Los beans de sesión sin estado reciben llados y devuelven respuestas pero no guardan información del cliente específico que están atendiendo. Los beans de sesión con estado guardan en sus variables de instancia información con el cliente que inició la sesión. Estos valores desaparecen cuando la sesión se termina. 
+
+En nuestros ejemplos siempre utilizaremos beans de sesión sin estado. Que denotaremos con la anotación _@Sateteless_
+
+Un EJB de sesión es una clase Java anotada adecuadamente para indicar que tipo de EJB de sesión es. Normalmente este clase implementa una interface de negocio. Esta interface de negocio puede ser utilizada en otro bean para definir una dependencia entre dos beans. 
+
 ## Inyección de Dependencias
