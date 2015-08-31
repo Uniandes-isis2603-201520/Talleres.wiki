@@ -17,4 +17,16 @@ En nuestros ejemplos siempre utilizaremos beans de sesión sin estado. Que denot
 
 Un EJB de sesión es una clase Java anotada adecuadamente para indicar que tipo de EJB de sesión es. Normalmente este clase implementa una interface de negocio. Esta interface de negocio puede ser utilizada en otro bean para definir una dependencia entre dos beans. 
 
+    package co.edu.uniandes.basicrestlogic.ejb;
+    import co.edu.uniandes.basicrestlogic.dtos.BookDTO;
+    import java.util.List;
+
+    public interface IBookLogic {
+        public List<BookDTO> getBooks();
+        public BookDTO createBook(BookDTO dto);
+        public BookDTO updateBook(Long id, BookDTO dto);
+        public void deleteBook(Long id);
+    }
+
+
 ## Inyección de Dependencias
