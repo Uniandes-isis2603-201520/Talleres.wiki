@@ -45,4 +45,10 @@ Como puede observar, los métodos (los servicios de negocio del módulo Book) re
        private int price;
        ...
     }
+
+La clase que implementa la interface IBookLogic es el bean de sesión. En nuestro ejemplo es un bean de sesión sin estado: 
+
+### Bean de sesión del ejemplo: BookLogic
+
+ 
 ## Inyección de Dependencias
