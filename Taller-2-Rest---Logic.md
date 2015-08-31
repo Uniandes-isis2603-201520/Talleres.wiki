@@ -50,5 +50,30 @@ La clase que implementa la interface IBookLogic es el bean de sesión. En nuestr
 
 ### Bean de sesión del ejemplo: BookLogic
 
- 
+    /**
+    * Clase EJB para el desarrollo de la lógica del negocio y conexión de los
+    * servicios con la capa de datos
+   */
+   @Stateless
+   public class BookLogic implements IBookLogic {
+
+       /**
+       * Metodo para obtener todos los libros
+       * @return lista de libros
+       */
+       public List<BookDTO> getBooks() {
+          return book;
+       }
+  
+      /**
+      * Metodo para crear un libro
+      * @param dto
+      * @return el libro creado con su nuevo id. 
+      */
+      public BookDTO createBook(BookDTO dto) {
+          book.add(dto);
+          return dto;
+      } 
+      ...
+   }
 ## Inyección de Dependencias
