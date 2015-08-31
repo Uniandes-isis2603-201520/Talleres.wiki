@@ -1,7 +1,8 @@
 # Objetivos
-Al finalizar el taller el participante se habrá familiarizado:
+Al finalizar el taller el participante se habrá familiarizado con:
 
-* Como la capa de servicios Restful (implementados con Jax-Rs) se comunican con la capa de lógica (implementada con EJBs) utilizando inyección de dependencias. 
+* Cómo implementar lógica de una aplicación utilizando EJBs de sesión sin estado.  
+* Cómo la capa de servicios Restful (implementados con Jax-Rs) se comunican con la capa de lógica utilizando inyección de dependencias. 
 
 #Conceptos Básicos
 
@@ -76,4 +77,9 @@ La clase que implementa la interface IBookLogic es el bean de sesión. En nuestr
       } 
       ...
     }
+
 ## Inyección de Dependencias
+
+En el ejemplo del [Taller 1 Rest](Taller 1 Rest) la implementación de los servicios Restful la hacíamos directamente sobre la clase definida utilizando Jax-rs. Ahora vamos a delegar desde esta clase, la implementación de los servicios a los EJBs de Sesión, i.e., el servicio restful le _delega_ a la capa de EJBs la implementación del servicio de negocio. 
+
+Para lograr esto, la clase que implementa el servicio debe tener una referencia al Ejb de sesión o a un proxy de él. En este 
