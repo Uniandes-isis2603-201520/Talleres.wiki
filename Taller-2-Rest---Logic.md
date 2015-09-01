@@ -82,4 +82,9 @@ La clase que implementa la interface IBookLogic es el bean de sesión. En nuestr
 
 En el ejemplo del [Taller 1 Rest](Taller 1 Rest) la implementación de los servicios Restful la hacíamos directamente sobre la clase definida utilizando Jax-rs. Ahora vamos a delegar desde esta clase, la implementación de los servicios a los EJBs de Sesión, i.e., el servicio restful le _delega_ a la capa de EJBs la implementación del servicio de negocio. 
 
-Para lograr esto, la clase que implementa el servicio debe tener una referencia al Ejb de sesión o a un proxy de él. En este 
+Para lograr esto, la clase que implementa el servicio debe tener una referencia al Ejb de sesión o a un proxy de él. En este taller es el servidor de aplicaciones quien se encarga de resolver la dependencia o inyectarla. 
+
+El propósito de la inyección de dependencias es reducir el acoplamiento en las aplicaciones para hacer los componentes más flexibles y fáciles de probar. Las dependencias entre los componentes no quedan "cableadas" en el código. 
+
+Hay muchos frameworks de inyección de dependencias. Contexts and Dependency Injection (CDI) para  Java EE es el framework que estamos utilizando. Dependency injection: es la habilidad para inyectar componentes en una aplicación en una forma "typesafe".  Se puede escoger, en tiempo de despliegue, cuál implementación de una interface particular será inyectada. Por defecto se utiliza un objeto de la clase que implemente la interface. 
+
