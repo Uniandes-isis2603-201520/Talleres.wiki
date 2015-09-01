@@ -88,3 +88,31 @@ El propósito de la inyección de dependencias es reducir el acoplamiento en las
 
 Hay muchos frameworks de inyección de dependencias. Contexts and Dependency Injection (CDI) para  Java EE es el framework que estamos utilizando. Dependency injection: es la habilidad para inyectar componentes en una aplicación en una forma "typesafe".  Se puede escoger, en tiempo de despliegue, cuál implementación de una interface particular será inyectada. Por defecto se utiliza un objeto de la clase que implemente la interface. 
 
+## Inyección de dependencia en el Servicio
+
+El ejemplo siguiente es un fragmento de la clase que implementa el servicio. Esta clase va a delegar en la lógica (El EJB de sesión). Para esto hace una inyección dependencia utilizando sobre una variable del tipo de la interface IBookLogic la anotación _@Inject_. EN ejecución esta variable será instanciada por el servidor de aplicaciones, con un objeto de la clase BookLogic quien implementa la interface.
+    /**
+    * Clase que contiene lo relacionado con el servicio REST
+    */
+    @Path("/books")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    public class BookService {
+    
+       @Context 
+       private HttpServletResponse response;
+    
+       @Inject
+       private IBookLogic bookLogic;
+    
+       /**
+       * Metodo POST para la creación de un libro
+       * @param dto
+       * @return 
+       */
+       @POST
+       public BookDTO createBook(BookDTO dto) {
+          return bookLogic.createBook(dto);
+       }
+      ...
+    }
